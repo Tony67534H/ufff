@@ -3,25 +3,568 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Welcome to the rclone app service. Find service information and our privacy and terms.">
-  <title>Welcome | ufff</title>
+
+  <meta name="description" content="ufff is a cloud storage management platform powered by rclone. Manage, transfer and synchronize your files across multiple cloud providers.">
+
+  <meta name="theme-color" content="#0b1020">
+
+  <title>ufff - Your Cloud, Connected</title>
+
   <style>
-    body { max-width: 760px; margin: 3rem auto; padding: 0 1.25rem; font: 1rem/1.65 system-ui, sans-serif; color: #222; }
-    a { color: #0645ad; }
-    nav { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
-    h1 { line-height: 1.25; }
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2d;
+      --surface-light: #18233a;
+      --text: #f1f5f9;
+      --muted: #9aa8bd;
+      --accent: #55aaff;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 system-ui, -apple-system, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.4rem;
+      font-weight: 750;
+      letter-spacing: -.8px;
+    }
+
+    .brand-mark {
+      width: 35px;
+      height: 35px;
+      background: var(--accent);
+      color: #071426;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .nav-links a:hover,
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 95px 0 85px;
+    }
+
+    .rclone-logo {
+      width: min(340px, 85%);
+      height: auto;
+      margin-bottom: 38px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      background: rgba(85,170,255,.1);
+      border: 1px solid rgba(85,170,255,.2);
+      border-radius: 30px;
+      padding: 6px 15px;
+      font-size: .8rem;
+      font-weight: 650;
+      letter-spacing: .5px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.08;
+      letter-spacing: -2.5px;
+      max-width: 800px;
+      margin: 0 auto 22px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero-description {
+      max-width: 660px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 25px;
+      border-radius: 9px;
+      font-weight: 650;
+      font-size: .95rem;
+      transition: .2s;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: #071426;
+    }
+
+    .button-primary:hover {
+      background: #83c1ff;
+      transform: translateY(-2px);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .button-secondary:hover {
+      background: var(--surface-light);
+    }
+
+    section {
+      padding: 65px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-size: 2rem;
+      letter-spacing: -.8px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 25px;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(85,170,255,.12);
+      color: var(--accent);
+      font-size: 1.35rem;
+      margin-bottom: 15px;
+    }
+
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .providers {
+      text-align: center;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .provider-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .provider {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 17px;
+      color: #d7e2f1;
+      font-size: .9rem;
+    }
+
+    .about-content {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .about-content strong {
+      color: var(--text);
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(135deg, #142b4b, #101a30);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 55px 25px;
+      margin: 30px 0 80px;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      margin: 0 0 12px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      margin: 0 auto 25px;
+      max-width: 550px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    @media (max-width: 650px) {
+      .nav-links {
+        gap: 12px;
+        font-size: .8rem;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
+    }
   </style>
 </head>
+
 <body>
+
+  <header>
+    <div class="container navbar">
+
+      <a href="index.html" class="brand">
+        <span class="brand-mark">u</span>
+        ufff
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#providers">Providers</a>
+        <a href="https://rclone.org/docs/">Documentation</a>
+      </nav>
+
+    </div>
+  </header>
+
   <main>
-    <h1>Welcome to the rclone app service</h1>
-    <p>This site is the welcome page for the rclone app service. It provides a starting point and links to information about this website; it is not the rclone application itself and does not, on this page, provide file browsing, transfers, or cloud-storage management.</p>
-    <p>Use the service address or access link supplied to you to open the rclone app. The app's availability, features, sign-in requirements, and supported storage connections depend on how the service operator has configured it.</p>
-    <p>rclone is third-party software. When you use the app to connect to a storage provider, your activity and data may also be subject to the rclone software, the service operator's configuration, and that provider's terms and privacy practices. Review those details before connecting an account or transferring files.</p>
-    <nav aria-label="Legal information">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms and Conditions</a>
-    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero container">
+
+      <img
+        class="rclone-logo"
+        src="https://rclone.org/img/logo_on_light__horizontal_color.svg"
+        alt="rclone logo"
+      >
+
+      <div>
+        <span class="eyebrow">POWERED BY RCLONE</span>
+      </div>
+
+      <h1>
+        Your cloud storage.<br>
+        <span>One place.</span>
+      </h1>
+
+      <p class="hero-description">
+        Welcome to ufff, a simple cloud storage management
+        platform powered by rclone. Connect your storage,
+        move your files and manage your cloud infrastructure
+        from one place.
+      </p>
+
+      <div class="actions">
+        <a href="/app/" class="button button-primary">
+          Open Application →
+        </a>
+
+        <a
+          href="https://rclone.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button button-secondary"
+        >
+          Discover rclone
+        </a>
+      </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="container" id="features">
+
+      <div class="section-heading">
+        <h2>Everything in one place</h2>
+        <p>
+          Powerful cloud storage operations, made easier
+          through a unified experience.
+        </p>
+      </div>
+
+      <div class="features">
+
+        <article class="feature">
+          <div class="feature-icon">☁</div>
+          <h3>Multiple Cloud Providers</h3>
+          <p>
+            Work with different cloud storage services and
+            manage your connected storage locations.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">⇄</div>
+          <h3>File Transfers</h3>
+          <p>
+            Copy and move files between supported cloud
+            providers using rclone's transfer engine.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">⟳</div>
+          <h3>Synchronization</h3>
+          <p>
+            Keep your directories synchronized and manage
+            changes between different storage locations.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">▣</div>
+          <h3>Backup Management</h3>
+          <p>
+            Organize your backup workflows and move
+            important data between compatible storage systems.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- PROVIDERS -->
+
+    <section class="providers" id="providers">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Connect your cloud</h2>
+          <p>
+            rclone supports a wide range of cloud storage
+            services and protocols.
+          </p>
+        </div>
+
+        <div class="provider-list">
+          <span class="provider">Google Drive</span>
+          <span class="provider">Dropbox</span>
+          <span class="provider">OneDrive</span>
+          <span class="provider">Amazon S3</span>
+          <span class="provider">Backblaze B2</span>
+          <span class="provider">Google Cloud Storage</span>
+          <span class="provider">Cloudflare R2</span>
+          <span class="provider">WebDAV</span>
+          <span class="provider">And many more</span>
+        </div>
+
+        <p style="color: var(--muted); font-size: .85rem; margin-top: 25px;">
+          Availability depends on the rclone version and service configuration.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="container">
+
+      <div class="section-heading">
+        <h2>Built around rclone</h2>
+      </div>
+
+      <div class="about-content">
+
+        <p>
+          <strong>rclone</strong> is a powerful open-source
+          command-line program for managing files across
+          cloud storage providers.
+        </p>
+
+        <p>
+          It provides tools for copying, synchronizing,
+          checking, moving and managing files across
+          different storage systems.
+        </p>
+
+        <p>
+          <strong>ufff</strong> aims to make these capabilities
+          more accessible through a convenient service
+          experience.
+        </p>
+
+        <p>
+          We believe managing your cloud storage should
+          be simple, flexible and straightforward.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- CTA -->
+
+    <section class="container">
+
+      <div class="cta">
+
+        <h2>Ready to manage your cloud?</h2>
+
+        <p>
+          Access your ufff application and start managing
+          your connected storage.
+        </p>
+
+        <a href="/app/" class="button button-primary">
+          Launch ufff →
+        </a>
+
+      </div>
+
+    </section>
+
   </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container footer-content">
+
+      <div>
+        © 2026 ufff. All rights reserved.
+        <br>
+        Powered by rclone.
+      </div>
+
+      <nav class="footer-links" aria-label="Legal information">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms and Conditions</a>
+        <a
+          href="https://rclone.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          rclone Website
+        </a>
+      </nav>
+
+    </div>
+  </footer>
+
 </body>
 </html>
